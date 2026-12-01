@@ -7,24 +7,27 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:get/get.dart';
 import 'package:guardians_of_health_project/main.dart';
+import 'package:guardians_of_health_project/VM/security_ctrl.dart';
+import 'package:guardians_of_health_project/VM/timer_ctrl.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('app builds with configured theme', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    Get.testMode = true;
+    Get.put(SecurityController());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(const MyApp(false, 0));
+    await tester.pump(const Duration(milliseconds: 3));
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.byType(PersistentTabView), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final timerController = Get.find<TimerController>();
+    timerController.animationController.stop();
+    await tester.pumpWidget(const SizedBox.shrink());
+    timerController.animationController.dispose();
   });
 }

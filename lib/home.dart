@@ -15,9 +15,12 @@ import 'package:guardians_of_health_project/View/mainpage_view.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class Home extends StatelessWidget {
-  final Function(ThemeMode) onChangeTheme; 
+  final Function(ThemeMode) onChangeTheme;
   final Function(Color) onChangeThemeColor;
-  const Home({super.key, required this.onChangeTheme, required this.onChangeThemeColor});
+  const Home(
+      {super.key,
+      required this.onChangeTheme,
+      required this.onChangeThemeColor});
 
   @override
   Widget build(BuildContext context) {
@@ -27,23 +30,15 @@ class Home extends StatelessWidget {
       appBar: const MyAppBar(),
       body: PersistentTabView(
         controller: homecontroller.tabController,
-        // screens: 
-        items: _navBarsItems(context), // 탭들 디자인하는 함수
-        confineInSafeArea: true,
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        resizeToAvoidBottomInset: true, // 키보드 눌렀을 때 화면 자동으로 위로 올라감
-        hideNavigationBarWhenKeyboardShows:
-            true, // resizeToAvoidBottomInset를 돕는애
-        decoration: NavBarDecoration(
-          borderRadius: BorderRadius.circular(30.0.r),
+        tabs: _navBarsItems(context),
+        navBarBuilder: (navBarConfig) => Style11BottomNavBar(
+          navBarConfig: navBarConfig,
+          navBarDecoration: NavBarDecoration(
+            borderRadius: BorderRadius.circular(30.0.r),
+          ),
+          height: 80.h,
         ),
-        navBarHeight: 80.h,
-        navBarStyle: NavBarStyle.style11, 
-        tabs: [
-          _buildScreens(), // 탭바누르면 이동할 페이지들 함수
-        ],
-
-        
+        backgroundColor: Theme.of(context).colorScheme.secondary,
       ),
     );
   }
@@ -51,54 +46,69 @@ class Home extends StatelessWidget {
   // ---------- Functions ----------
 
   // 탭바 디자인 설정 리스트 함수
-  List<PersistentBottomNavBarItem> _navBarsItems(context) {
+  List<PersistentTabConfig> _navBarsItems(BuildContext context) {
+    final screens = _buildScreens();
     return [
-      PersistentBottomNavBarItem(
-        icon: const Icon(CupertinoIcons.home),
-        title: "홈",
-        textStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onSecondary),
-        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
-        inactiveColorPrimary: CupertinoColors.systemGrey,
+      PersistentTabConfig(
+        screen: screens[0],
+        item: ItemConfig(
+          icon: const Icon(CupertinoIcons.home),
+          title: "홈",
+          textStyle: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.onSecondary),
+          activeForegroundColor: Theme.of(context).colorScheme.onSecondary,
+          inactiveForegroundColor: CupertinoColors.systemGrey,
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(CupertinoIcons.calendar),
-        title: "쾌변기록",
-        textStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onSecondary),
-        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
-        inactiveColorPrimary: CupertinoColors.systemGrey,
+      PersistentTabConfig(
+        screen: screens[1],
+        item: ItemConfig(
+          icon: const Icon(CupertinoIcons.calendar),
+          title: "쾌변기록",
+          textStyle: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.onSecondary),
+          activeForegroundColor: Theme.of(context).colorScheme.onSecondary,
+          inactiveForegroundColor: CupertinoColors.systemGrey,
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(CupertinoIcons.map),
-        title: "긴급지도",
-        textStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onSecondary),
-        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
-        inactiveColorPrimary: CupertinoColors.systemGrey,
+      PersistentTabConfig(
+        screen: screens[2],
+        item: ItemConfig(
+          icon: const Icon(CupertinoIcons.map),
+          title: "긴급지도",
+          textStyle: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.onSecondary),
+          activeForegroundColor: Theme.of(context).colorScheme.onSecondary,
+          inactiveForegroundColor: CupertinoColors.systemGrey,
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(CupertinoIcons.settings),
-        title: "설정",
-        textStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onSecondary),
-        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
-        inactiveColorPrimary: CupertinoColors.systemGrey,
+      PersistentTabConfig(
+        screen: screens[3],
+        item: ItemConfig(
+          icon: const Icon(CupertinoIcons.settings),
+          title: "설정",
+          textStyle: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.onSecondary),
+          activeForegroundColor: Theme.of(context).colorScheme.onSecondary,
+          inactiveForegroundColor: CupertinoColors.systemGrey,
+        ),
       ),
     ];
   }
 
   // 탭바 누르면 이동할 페이지
   List<Widget> _buildScreens() {
-    return  [
-      MainPageView(onChangeTheme: onChangeTheme,onChangeThemeColor: onChangeThemeColor),
+    return [
+      MainPageView(
+          onChangeTheme: onChangeTheme, onChangeThemeColor: onChangeThemeColor),
       const CalendarView(),
       const NearToiletView(), // 지도 페이지 추가시 바꾸기
-      SettingView(onChangeTheme: onChangeTheme,onChangeThemeColor: onChangeThemeColor) 
+      SettingView(
+          onChangeTheme: onChangeTheme, onChangeThemeColor: onChangeThemeColor)
     ];
   }
 } // End

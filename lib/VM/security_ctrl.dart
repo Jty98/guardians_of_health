@@ -53,9 +53,7 @@ class SecurityController extends GetxController {
       isAuthenticating.value = true; // faceid가 진행중이라 true
       biometricsValue.value = await auth.authenticate(
         localizedReason: '핸드폰 비밀번호를 입력해 주세요.',
-        options: const AuthenticationOptions(
-          stickyAuth: true,
-        ),
+        persistAcrossBackgrounding: true,
       );
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -63,23 +61,23 @@ class SecurityController extends GetxController {
           // faceid인증 성공한 경우에만 다이얼로그 닫고 스낵바 띄우기
           Get.back();
           showSnackbar(
-              result: "환영합니다!",
-              resultText: "오늘도 쾌변하세요!",
-              resultbackColor: Theme.of(context).colorScheme.tertiary,
-              resultTextColor: Theme.of(context).colorScheme.onTertiary,
-              securityController: this,
-              snackPosition: SnackPosition.BOTTOM,
-              );
+            result: "환영합니다!",
+            resultText: "오늘도 쾌변하세요!",
+            resultbackColor: Theme.of(context).colorScheme.tertiary,
+            resultTextColor: Theme.of(context).colorScheme.onTertiary,
+            securityController: this,
+            snackPosition: SnackPosition.BOTTOM,
+          );
         } else {
           // 저장 성공한 경우에 스낵바 띄우기
           showSnackbar(
-              result: "잠금 성공",
-              resultText: "잠금이 성공적으로 설정되었습니다!",
-              resultbackColor: Theme.of(context).colorScheme.tertiary,
-              resultTextColor: Theme.of(context).colorScheme.onTertiary,
-              securityController: this,
-              snackPosition: SnackPosition.BOTTOM,
-              );
+            result: "잠금 성공",
+            resultText: "잠금이 성공적으로 설정되었습니다!",
+            resultbackColor: Theme.of(context).colorScheme.tertiary,
+            resultTextColor: Theme.of(context).colorScheme.onTertiary,
+            securityController: this,
+            snackPosition: SnackPosition.BOTTOM,
+          );
         }
       });
 

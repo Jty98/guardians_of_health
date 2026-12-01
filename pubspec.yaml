@@ -34,22 +34,22 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
   
   # GetX 상태관리
   get: ^4.6.6 
   # Tabbar 꾸미기
-  persistent_bottom_nav_bar_v2: ^5.3.0
+  persistent_bottom_nav_bar_v2: ^7.0.0
   # 별점 rating 패키지
   flutter_rating_bar: ^4.0.1
   # Calendar 패키지
   table_calendar: ^3.0.9
   # 날짜 포멧해주는 패키지
-  intl: ^0.19.0
+  intl: ^0.20.3
   # 리스트 슬라이더 패키지
-  flutter_slidable: ^3.0.1
+  flutter_slidable: ^5.2.0
   # 생체인증 패키지
-  local_auth: ^2.1.7
+  local_auth: ^3.0.2
   # 반응형 레이아웃 패키지
   flutter_screenutil: ^5.9.0
   # shared_preferences
@@ -66,18 +66,18 @@ dependencies:
     sdk: flutter
 
   # GPS
-  geocoding: ^3.0.0
-  geolocator: ^13.0.1
+  geocoding: ^5.0.1
+  geolocator: ^14.1.2
 
   # Map
-  flutter_map: ^7.0.2
-  latlong2: ^0.9.0
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
 
   # Charts
-  syncfusion_flutter_charts: ^27.1.48
+  syncfusion_flutter_charts: ^35.2.15
 
   # icon바꿔주기 패키지
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.3.8
 
 
@@ -92,7 +92,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
