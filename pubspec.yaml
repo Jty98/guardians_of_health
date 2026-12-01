@@ -39,34 +39,48 @@ dependencies:
   # GetX 상태관리
   get: ^4.6.6 
   # Tabbar 꾸미기
-  persistent_bottom_nav_bar_v2: ^4.2.8
+  persistent_bottom_nav_bar_v2: ^5.3.0
   # 별점 rating 패키지
   flutter_rating_bar: ^4.0.1
   # Calendar 패키지
   table_calendar: ^3.0.9
   # 날짜 포멧해주는 패키지
-  intl: ^0.18.1
+  intl: ^0.19.0
   # 리스트 슬라이더 패키지
   flutter_slidable: ^3.0.1
-  # http (getx의 GetConnect()로 대체)
-  # http: ^1.1.2
-  # XML타입의 API를 받아오기위한 패키지
-  xml: ^6.4.2
-  # .env 사용하기 위한 패키지
-  flutter_dotenv: ^5.1.0
+  # 생체인증 패키지
+  local_auth: ^2.1.7
+  # 반응형 레이아웃 패키지
+  flutter_screenutil: ^5.9.0
+  # shared_preferences
+  shared_preferences: ^2.2.2
   
   # sqlite
   sqflite: ^2.3.0
   # database path
   path: ^1.8.3
 
-  # 갤러리 및 카메라에 접근
-  image_picker: ^1.0.4
-
 
   # Location 설정
   flutter_localizations:
     sdk: flutter
+
+  # GPS
+  geocoding: ^3.0.0
+  geolocator: ^13.0.1
+
+  # Map
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.0
+
+  # Charts
+  syncfusion_flutter_charts: ^27.1.48
+
+  # icon바꿔주기 패키지
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.3.8
+
+
 
 
 dev_dependencies:
@@ -78,7 +92,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^4.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -94,30 +108,11 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
-    # 프로젝트root에 .env 파일 등록
-    - .env
+    # 프로젝트 json 파일 사용
+    - assets/json/
+    
 
   fonts:
-    - family: NotoSansKR-Bold
-      fonts:
-        - asset: assets/fonts/NotoSansKR-Bold.otf
-          weight: 700
-
-    - family: NotoSansKR-Medium
-      fonts:
-        - asset: assets/fonts/NotoSansKR-Medium.otf
-          weight: 500
-
-    - family: NotoSansKR-Regular
-      fonts:
-        - asset: assets/fonts/NotoSansKR-Regular.otf
-          weight: 400
-
-    - family: NotoSansKR-Light
-      fonts:
-        - asset: assets/fonts/NotoSansKR-Light.otf
-          weight: 300
-
     - family: omyu-pretty
       fonts:
         - asset: assets/fonts/omyu-pretty.ttf

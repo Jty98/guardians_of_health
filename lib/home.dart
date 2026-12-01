@@ -4,16 +4,20 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:guardians_of_health_project/Components/Appbar/myappbar.dart';
+import 'package:guardians_of_health_project/View/calendar_view.dart';
+import 'package:guardians_of_health_project/View/near_toilet_view.dart';
 import 'package:guardians_of_health_project/View/setting_view.dart';
 import 'package:guardians_of_health_project/VM/home_ctrl.dart';
-import 'package:guardians_of_health_project/View/calendar_view.dart';
 import 'package:guardians_of_health_project/View/mainpage_view.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class Home extends StatelessWidget {
-  const Home({super.key});
+  final Function(ThemeMode) onChangeTheme; 
+  final Function(Color) onChangeThemeColor;
+  const Home({super.key, required this.onChangeTheme, required this.onChangeThemeColor});
 
   @override
   Widget build(BuildContext context) {
@@ -21,38 +25,25 @@ class Home extends StatelessWidget {
 
     return Scaffold(
       appBar: const MyAppBar(),
-      // drawer: const MyDrawer(),      // MyDrawer() -> SettingView() 변경
       body: PersistentTabView(
-        context,
         controller: homecontroller.tabController,
-        screens: _buildScreens(), // 탭바누르면 이동할 페이지들 함수
+        // screens: 
         items: _navBarsItems(context), // 탭들 디자인하는 함수
         confineInSafeArea: true,
-        backgroundColor: Theme.of(context).colorScheme.tertiary,
-        // handleAndroidBackButtonPress: true,
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         resizeToAvoidBottomInset: true, // 키보드 눌렀을 때 화면 자동으로 위로 올라감
-        // stateManagement: true,
         hideNavigationBarWhenKeyboardShows:
             true, // resizeToAvoidBottomInset를 돕는애
         decoration: NavBarDecoration(
-          borderRadius: BorderRadius.circular(100.0),
-          // colorBehindNavBar: Colors.red,
+          borderRadius: BorderRadius.circular(30.0.r),
         ),
-        // // popAllScreensOnTapOfSelectedTab: true,
-        // // popActionScreens: PopActionScreensType.all,
-        // itemAnimationProperties: const ItemAnimationProperties(
-        //   // bar items property
-        //   duration: Duration(milliseconds: 100),
-        //   // curve: Curves.ease,
-        // ),
-        // screenTransitionAnimation: const ScreenTransitionAnimation(
-        //   // 탭바 클릭시 발생하는 애니메이션
-        //   animateTabTransition: false,
-        //   // curve: Curves.ease,
-        //   duration: Duration(milliseconds: 100),
-        // ),
-        navBarHeight: 80,
-        navBarStyle: NavBarStyle.style11,
+        navBarHeight: 80.h,
+        navBarStyle: NavBarStyle.style11, 
+        tabs: [
+          _buildScreens(), // 탭바누르면 이동할 페이지들 함수
+        ],
+
+        
       ),
     );
   }
@@ -67,8 +58,8 @@ class Home extends StatelessWidget {
         title: "홈",
         textStyle: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onTertiary),
-        activeColorPrimary: Theme.of(context).colorScheme.onTertiary,
+            color: Theme.of(context).colorScheme.onSecondary),
+        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
         inactiveColorPrimary: CupertinoColors.systemGrey,
       ),
       PersistentBottomNavBarItem(
@@ -76,8 +67,8 @@ class Home extends StatelessWidget {
         title: "쾌변기록",
         textStyle: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onTertiary),
-        activeColorPrimary: Theme.of(context).colorScheme.onTertiary,
+            color: Theme.of(context).colorScheme.onSecondary),
+        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
         inactiveColorPrimary: CupertinoColors.systemGrey,
       ),
       PersistentBottomNavBarItem(
@@ -85,8 +76,8 @@ class Home extends StatelessWidget {
         title: "긴급지도",
         textStyle: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onTertiary),
-        activeColorPrimary: Theme.of(context).colorScheme.onTertiary,
+            color: Theme.of(context).colorScheme.onSecondary),
+        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
         inactiveColorPrimary: CupertinoColors.systemGrey,
       ),
       PersistentBottomNavBarItem(
@@ -94,8 +85,8 @@ class Home extends StatelessWidget {
         title: "설정",
         textStyle: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onTertiary),
-        activeColorPrimary: Theme.of(context).colorScheme.onTertiary,
+            color: Theme.of(context).colorScheme.onSecondary),
+        activeColorPrimary: Theme.of(context).colorScheme.onSecondary,
         inactiveColorPrimary: CupertinoColors.systemGrey,
       ),
     ];
@@ -103,11 +94,11 @@ class Home extends StatelessWidget {
 
   // 탭바 누르면 이동할 페이지
   List<Widget> _buildScreens() {
-    return const [
-      MainPageView(),
-      CalendarView(),
-      MainPageView(), // 지도 페이지 추가시 바꾸기
-      SettingView()
+    return  [
+      MainPageView(onChangeTheme: onChangeTheme,onChangeThemeColor: onChangeThemeColor),
+      const CalendarView(),
+      const NearToiletView(), // 지도 페이지 추가시 바꾸기
+      SettingView(onChangeTheme: onChangeTheme,onChangeThemeColor: onChangeThemeColor) 
     ];
   }
 } // End
